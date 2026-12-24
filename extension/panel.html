@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>X-RAY LIVE</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-ring"></span><span class="wordmark">X-RAY</span><span class="brand-sub">LIVE</span></div>
+    <div class="top-actions">
+      <button id="settingsButton" class="icon-button" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m19.4 13.5.1-1.5-.1-1.5 2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6-.1 1.5.1 1.5-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4Z"/></svg>
+      </button>
+      <button id="powerButton" class="power-button" type="button">START</button>
+    </div>
+  </header>
+
+  <div class="statusbar" aria-live="polite">
+    <span id="statusDot" class="status-dot"></span>
+    <span id="statusText" class="status-text">Off</span>
+    <span id="sourceLabel" class="source-label">OFF</span>
+  </div>
+
+  <main>
+    <section class="hearing">
+      <div class="section-label">NOW HEARING</div>
+      <div id="transcript" class="transcript empty-state">Captions from this tab show up here.</div>
+    </section>
+
+    <section class="claims-section">
+      <div class="section-label">CLAIMS <span id="claimCount" class="count">0</span></div>
+      <div id="claims" class="claims empty-state">Press START on any video with captions.</div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <div class="dialog-heading"><h2>Settings</h2><button id="closeSettings" class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label for="serverUrl">Server URL</label>
+      <input id="serverUrl" name="serverUrl" type="url" spellcheck="false" value="http://127.0.0.1:8787">
+      <label class="toggle-row" for="showPopups">
+        <span><strong>On-video pop-ups</strong><small>Show a six-second source preview on the player.</small></span>
+        <input id="showPopups" name="showPopups" type="checkbox" checked>
+      </label>
+      <label class="toggle-row" for="showTracking">
+        <span><strong>Face &amp; hand tracking</strong><small>Light lip, face and hand overlay on the video. Runs on this computer.</small></span>
+        <input id="showTracking" name="showTracking" type="checkbox" checked>
+      </label>
+      <button class="save-button" type="submit" value="save">SAVE</button>
+    </form>
+  </dialog>
+
+  <script src="panel.js"></script>
+</body>
+</html>
