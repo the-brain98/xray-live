@@ -42,7 +42,7 @@ It shows sources. It never stamps anything TRUE or FALSE. You decide.
 
 **1. Get the code**
 ```bash
-git clone https://github.com/<you>/xray-live.git
+git clone https://github.com/the-brain98/xray-live.git
 cd xray-live
 ```
 
